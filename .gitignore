@@ -1,0 +1,24 @@
+# dependencies
+node_modules/
+
+# build output
+app/dist/
+
+# source telemetry (large, regenerate via `npm run data`)
+player_data/
+
+# logs / local artifacts
+*.log
+preview.log
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# editor / os
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
