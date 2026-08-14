@@ -263,7 +263,7 @@ export function MapCanvas(props: Props) {
       const meta = HEAT_META[st.view.heat];
       const c = hexToRgb(meta.color);
       for (let i = 0; i < gridSize * gridSize; i++) {
-        const val = heat.grid[i] / heat.max;
+        const val = Math.min(1, Math.sqrt(heat.grid[i] / heat.max));
         const idx = i * 4;
         idata.data[idx] = c[0];
         idata.data[idx + 1] = c[1];

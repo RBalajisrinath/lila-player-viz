@@ -37,8 +37,9 @@ export function eventHeat(e: EvtCode): HeatType | null {
       return "kills";
     case EVT.Killed:
     case EVT.BotKilled:
-    case EVT.KilledByStorm:
       return "deaths";
+    case EVT.KilledByStorm:
+      return "storm";
     case EVT.Loot:
       return "loot";
   }

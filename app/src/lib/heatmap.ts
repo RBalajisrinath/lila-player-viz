@@ -37,6 +37,7 @@ export function computeHeatmap(
   const g = gridSize;
   const grid = new Float32Array(g * g);
   const { events: ev, offs } = ds;
+  const radius = type === "storm" ? 4 : 1.5;
 
   for (const mi of matchIdx) {
     const start = offs[mi];
@@ -47,7 +48,7 @@ export function computeHeatmap(
       if (u < 0 || u > 1 || v < 0 || v > 1) continue;
       const cx = Math.min(g - 1, Math.max(0, Math.round(u * g)));
       const cy = Math.min(g - 1, Math.max(0, Math.round(v * g)));
-      const r = Math.max(1, Math.round(splatRadius));
+      const r = Math.max(1, Math.round(radius));
       const x0 = Math.max(0, cx - r);
       const x1 = Math.min(g - 1, cx + r);
       const y0 = Math.max(0, cy - r);
@@ -84,7 +85,13 @@ export function computeHeatmap(
     }
   }
 
-  let max = 0;
-  for (let i = 0; i < blurred.length; i++) if (blurred[i] > max) max = blurred[i];
-  return { grid: blurred, max: max || 1 };
+  // normalize against a robust ceiling (95th percentile) instead of the
+  // absolute max, so a single outlier hotspot doesn't flatten the rest of
+  // the map into invisibility; fall back to a fraction of the absolute max
+  // for sparse (single-match) inputs
+  const sorted = Float32Array.from(blurred).sort();
+  const p95 = sorted[Math.floor(sorted.length * 0.95)];
+  const absMax = sorted[sorted.length - 1];
+  const norm = Math.max(p95, absMax * 0.05, 1e-9);
+  return { grid: blurred, max: norm };
 }

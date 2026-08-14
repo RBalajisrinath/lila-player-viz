@@ -41,6 +41,14 @@ npm run build        # type-check + production build → app/dist
 npm run preview      # serve the production build (http://localhost:4173)
 ```
 
+### Environment variables
+
+None are required. The app is a static client; data paths are fixed (`data/matches.json`, `data/events.json`) and the pipeline reads `player_data/` relative to the repo root. Optional knobs if you build on top:
+
+| Variable | Effect |
+|----------|--------|
+| `VITE_DATA_BASE` | (unused today) future-proof hook to point `fetch("data/...")` at a CDN path |
+
 ---
 
 ## How to host (static)

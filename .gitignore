@@ -3,6 +3,7 @@ node_modules/
 
 # build output
 app/dist/
+*.tsbuildinfo
 
 # source telemetry (large, regenerate via `npm run data`)
 player_data/
