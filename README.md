@@ -51,19 +51,6 @@ None are required. The app is a static client; data paths are fixed (`data/match
 
 ---
 
-## How to host (static)
-
-The app is a pure static SPA — no backend, no build-time server. Upload **`app/dist/`** (or point any static host at it) and it works. For Vercel:
-
-```bash
-npm i -g vercel
-cd app && vercel          # framework preset = Vite; output dir = dist
-```
-
-Deployed URL is shown on the console (Vercel) once linked.
-
----
-
 ## Repository layout
 
 ```
