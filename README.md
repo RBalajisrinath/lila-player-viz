@@ -2,7 +2,10 @@
 
 An interactive, browser-based tool for exploring **5 days of production gameplay telemetry** from *LILA BLACK*, an extraction-shooter / battle-royale game. It turns 1,243 raw parquet files (~89k events, 796 matches, 339 players) into a minimap-first explorer for the Level Design team.
 
-📊 **Live app:** `http://localhost:4173` (after `npm run preview`)
+## Links
+
+- **Live app:** [https://lila-player-viz-murex.vercel.app/](https://lila-player-viz-murex.vercel.app/)
+- **GitHub repo:** [github.com/RBalajisrinath/lila-player-viz](https://github.com/RBalajisrinath/lila-player-viz)
 
 ---
 
